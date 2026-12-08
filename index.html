@@ -212,7 +212,7 @@ placeholder="جستجوی غذای مورد علاقه شما ...">
 const products = [
   {name:"چلو کباب کوبیده",cat:"chelo",desc:"برنج قالبی زعفرانی با ته‌دیگ سیب‌زمینی"},
   {name:"چلو جوجه زعفرانی",cat:"chelo",desc:"برنج قالبی زعفرانی با ته‌دیگ سیب‌زمینی"},
-  {name:"چلو کباب مخصوص پاشا",cat:"chelo",desc:"برنج قالبی زعفرانی با ته‌دیگ سیب‌زمینی"},
+  {name:"چلو کباب مخصوص پاشا",cat:"chelo",hideDesc:true},
   {name:"چلو جوجه پاشا",cat:"chelo",desc:"برنج قالبی زعفرانی با ته‌دیگ سیب‌زمینی"},
   {name:"چلو کره",cat:"chelo",desc:"برنج ایرانی"},
   {name:"چلو برگ ساطوری",cat:"chelo",desc:"برنج قالبی زعفرانی"},
@@ -221,7 +221,7 @@ const products = [
   
   {name:"خوراک کباب کوبیده",cat:"khorak"},
   {name:"خوراک جوجه زعفرانی",cat:"khorak"},
-  {name:"خوراک کباب مخصوص پاشا",cat:"khorak"},
+  {name:"خوراک کباب مخصوص پاشا",cat:"khorak",hideDesc:true},
   {name:"خوراک جوجه پاشا",cat:"khorak"},
   {name:"خوراک برگ ساطوری",cat:"khorak"},
   {name:"خوراک کباب نگینی",cat:"khorak"},
@@ -297,9 +297,12 @@ function render(){
       const title=document.createElement("h3");
       title.textContent=p.name;
 
-      const desc=document.createElement("div");
-      desc.className="description";
-      desc.textContent=p.desc || "تهیه‌شده با کیفیت غذای پاشا";
+      if(!p.hideDesc){
+        const desc=document.createElement("div");
+        desc.className="description";
+        desc.textContent=p.desc || "تهیه‌شده با کیفیت غذای پاشا";
+        info.appendChild(desc);
+      }
 
       const price=document.createElement("div");
       price.className="price";
