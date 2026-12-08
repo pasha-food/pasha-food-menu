@@ -308,7 +308,9 @@ function render(){
       price.className="price";
       price.textContent="قیمت به‌زودی";
 
-      info.append(title,desc,price);
+      info.appendChild(title);
+      if(!p.hideDesc) info.appendChild(desc);
+      info.appendChild(price);
       card.append(photo,info);
       grid.appendChild(card);
     });
