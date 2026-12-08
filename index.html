@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111511">
+<title>غذای پاشا | PASHA FOOD</title>
+
+<style>
+:root {
+  --bg:#101310;
+  --card:#1b201b;
+  --green:#849b55;
+  --gold:#d5c18b;
+  --white:#f5f4ed;
+  --muted:#a5aaa0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Tahoma,Arial,sans-serif;
+}
+header{
+  text-align:center;
+  padding:35px 15px 25px;
+  background:linear-gradient(145deg,#222a20,#101310);
+  border-bottom:1px solid #394333;
+}
+.logo{
+  font-size:43px;
+  font-weight:900;
+  color:var(--green);
+  letter-spacing:1px;
+}
+.subtitle{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:4px;
+  margin-top:7px;
+}
+.tagline{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:15px;
+}
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:20px 14px;
+}
+.intro{
+  text-align:center;
+  margin:12px 0 25px;
+}
+.intro h2{font-size:21px;margin-bottom:8px}
+.intro p{font-size:13px;color:var(--muted)}
+.search{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #414a3b;
+  background:#1b201b;
+  color:white;
+  font-size:14px;
+  outline:none;
+  margin-bottom:16px;
+}
+.categories{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:5px 0 15px;
+  scrollbar-width:none;
+}
+.categories button{
+  white-space:nowrap;
+  border:1px solid #46513e;
+  background:#1b201b;
+  color:white;
+  padding:11px 17px;
+  border-radius:25px;
+  cursor:pointer;
+}
+.categories button.active{
+  background:var(--green);
+  color:#101310;
+  border-color:var(--green);
+  font-weight:bold;
+}
+.section-title{
+  font-size:20px;
+  color:var(--gold);
+  margin:28px 0 15px;
+  padding-right:11px;
+  border-right:3px solid var(--green);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.item{
+  background:var(--card);
+  border:1px solid #30382d;
+  border-radius:15px;
+  overflow:hidden;
+}
+.photo{
+  height:145px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(140deg,#343c2c,#171c16);
+  color:#d5c18b;
+  font-size:42px;
+}
+.photo small{
+  display:block;
+  font-size:10px;
+  color:#c0c6b7;
+}
+.item-info{padding:13px}
+.item h3{
+  font-size:14px;
+  margin:0 0 9px;
+}
+.description{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.9;
+  min-height:36px;
+}
+.price{
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.note{
+  background:#20271d;
+  border:1px solid #394632;
+  border-radius:12px;
+  padding:14px;
+  color:#c5cbbd;
+  font-size:12px;
+  line-height:2;
+  margin-top:20px;
+}
+footer{
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid #30382d;
+  margin-top:35px;
+}
+footer strong{color:var(--green)}
+@media(min-width:700px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .logo{font-size:55px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">پاشا</div>
+  <div class="subtitle">PASHA FOOD</div>
+  <div class="tagline">GOOD FOOD. GOOD MOOD.</div>
+</header>
+
+<main class="container">
+
+<div class="intro">
+  <h2>به غذای پاشا خوش آمدید</h2>
+  <p>طعم خوب، کیفیت ماندگار</p>
+</div>
+
+<input class="search" id="search"
+placeholder="جستجوی غذای مورد علاقه شما ...">
+
+<nav class="categories" id="categories">
+  <button class="active" data-category="all">همه منو</button>
+  <button data-category="chelo">چلو کباب‌ها</button>
+  <button data-category="khorak">خوراک‌ها</button>
+  <button data-category="rice">غذاهای پرسی</button>
+  <button data-category="maze">بارِ مزه</button>
+  <button data-category="side">پیش‌غذا و مخلفات</button>
+  <button data-category="drink">نوشیدنی‌ها</button>
+</nav>
+
+<div id="menu"></div>
+
+<div class="note">
+  توجه: موجودی برخی از مخلفات و پیش‌غذاها ممکن است متغیر باشد.
+  لطفاً پیش از سفارش، موجودی روز را استعلام کنید.
+</div>
+
+</main>
+
+<footer>
+  <strong>PASHA FOOD</strong>
+  <p>GOOD FOOD. GOOD MOOD.</p>
+  <p>از انتخاب شما سپاسگزاریم ❤️</p>
+</footer>
+
+<script>
+const products = [
+  {name:"چلو کباب کوبیده",cat:"chelo",desc:"برنج قالبی زعفرانی با ته‌دیگ سیب‌زمینی"},
+  {name:"چلو جوجه زعفرانی",cat:"chelo",desc:"برنج قالبی زعفرانی با ته‌دیگ سیب‌زمینی"},
+  {name:"چلو کباب مخصوص پاشا",cat:"chelo",desc:"برنج قالبی زعفرانی با ته‌دیگ سیب‌زمینی"},
+  {name:"چلو جوجه پاشا",cat:"chelo",desc:"برنج قالبی زعفرانی با ته‌دیگ سیب‌زمینی"},
+  {name:"چلو کره",cat:"chelo",desc:"برنج ایرانی"},
+  {name:"چلو برگ ساطوری",cat:"chelo",desc:"برنج قالبی زعفرانی"},
+  {name:"چلو کباب نگینی",cat:"chelo",desc:"برنج قالبی زعفرانی"},
+  {name:"چلو وزیری",cat:"chelo",desc:"ترکیب کباب و جوجه"},
+  
+  {name:"خوراک کباب کوبیده",cat:"khorak"},
+  {name:"خوراک جوجه زعفرانی",cat:"khorak"},
+  {name:"خوراک کباب مخصوص پاشا",cat:"khorak"},
+  {name:"خوراک جوجه پاشا",cat:"khorak"},
+  {name:"خوراک برگ ساطوری",cat:"khorak"},
+  {name:"خوراک کباب نگینی",cat:"khorak"},
+  {name:"خوراک مرغ",cat:"khorak"},
+  {name:"خورشت قیمه",cat:"khorak"},
+  {name:"خورشت قورمه‌سبزی",cat:"khorak"},
+  
+  {name:"زرشک پلو با مرغ",cat:"rice"},
+  {name:"چلو خورشت قیمه",cat:"rice"},
+  {name:"چلو خورشت قورمه‌سبزی",cat:"rice"},
+
+  {name:"مینی برگر",cat:"maze"},
+  {name:"مینی چیکن برگر",cat:"maze"},
+  {name:"مینی سمبوسه",cat:"maze"},
+  {name:"مینی تاکو",cat:"maze"},
+  {name:"چیکن پاپ‌کورن",cat:"maze"},
+  {name:"موزارلا استیک",cat:"maze"},
+  {name:"مینی کوفته گوشتی",cat:"maze"},
+  {name:"مینی جوجه‌کباب",cat:"maze"},
+  {name:"سیب‌زمینی شکم‌پر",cat:"maze"},
+
+  {name:"ماست موسیر",cat:"side",desc:"بسته به موجودی یخچال"},
+  {name:"سالاد شیرازی",cat:"side",desc:"بسته به موجودی یخچال"},
+  {name:"گوجه کبابی",cat:"side",desc:"هر سیخ شامل ۶ عدد گوجه"},
+
+  {name:"لیموناد کوچک",cat:"drink"},
+  {name:"لیموناد خانواده",cat:"drink"}
+];
+
+const labels = {
+  chelo:"چلو کباب‌ها",
+  khorak:"خوراک‌ها",
+  rice:"غذاهای پرسی",
+  maze:"بارِ مزه",
+  side:"پیش‌غذا و مخلفات",
+  drink:"نوشیدنی‌ها"
+};
+
+let current = "all";
+const menu = document.getElementById("menu");
+const search = document.getElementById("search");
+
+function render(){
+  menu.innerHTML="";
+  const term=search.value.trim().toLowerCase();
+
+  Object.keys(labels).forEach(cat=>{
+    if(current!=="all" && current!==cat)return;
+
+    const items=products.filter(p=>
+      p.cat===cat && p.name.toLowerCase().includes(term)
+    );
+
+    if(!items.length)return;
+
+    const section=document.createElement("section");
+    section.innerHTML=`<h2 class="section-title">${labels[cat]}</h2>`;
+
+    const grid=document.createElement("div");
+    grid.className="grid";
+
+    items.forEach(p=>{
+      const card=document.createElement("article");
+      card.className="item";
+
+      const photo=document.createElement("div");
+      photo.className="photo";
+      photo.innerHTML=`🍽️<small>تصویر غذا</small>`;
+
+      const info=document.createElement("div");
+      info.className="item-info";
+
+      const title=document.createElement("h3");
+      title.textContent=p.name;
+
+      const desc=document.createElement("div");
+      desc.className="description";
+      desc.textContent=p.desc || "تهیه‌شده با کیفیت غذای پاشا";
+
+      const price=document.createElement("div");
+      price.className="price";
+      price.textContent="قیمت به‌زودی";
+
+      info.append(title,desc,price);
+      card.append(photo,info);
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+    menu.appendChild(section);
+  });
+
+  if(!menu.innerHTML){
+    menu.innerHTML='<p style="text-align:center;color:#aaa">موردی پیدا نشد.</p>';
+  }
+}
+
+document.querySelectorAll(".categories button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".categories button")
+      .forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    current=btn.dataset.category;
+    render();
+  });
+});
+
+search.addEventListener("input",render);
+render();
+</script>
+
+</body>
+</html>
